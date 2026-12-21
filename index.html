@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#fff8f8">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <title>小红书发布助手 · Mac 版下载</title>
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="download.js"></script>
+</head>
+<body>
+  <svg class="waves" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 640" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="blush" x2="0.2" y2="1">
+        <stop stop-color="#ff92a4" stop-opacity=".55"/><stop offset=".54" stop-color="#ffdfe6" stop-opacity=".45"/><stop offset="1" stop-color="#ff889d"/>
+      </linearGradient>
+      <linearGradient id="rose" x1=".04" y1=".3" x2=".94" y2=".66">
+        <stop stop-color="#ff647d"/><stop offset=".22" stop-color="#ffc6c2"/><stop offset=".50" stop-color="#ffe3dd"/><stop offset=".77" stop-color="#ffbdc9"/><stop offset="1" stop-color="#ff496b"/>
+      </linearGradient>
+      <linearGradient id="glass" x1=".6" y1="0" x2=".53" y2="1">
+        <stop stop-color="#fff" stop-opacity=".82"/><stop offset=".32" stop-color="#ffced6" stop-opacity=".44"/><stop offset="1" stop-color="#ff426c" stop-opacity=".64"/>
+      </linearGradient>
+      <linearGradient id="pearl" x2="1" y2=".35">
+        <stop stop-color="#fff2d7"/><stop offset=".42" stop-color="#fff5f1" stop-opacity=".48"/><stop offset=".85" stop-color="#ffe4e8" stop-opacity=".84"/><stop offset="1" stop-color="#ffc1d3" stop-opacity=".62"/>
+      </linearGradient>
+    </defs>
+    <path fill="url(#blush)" d="M-8 40C299 103 405 581 840 548C1301 515 1378 180 1610 122V650H-8Z"/>
+    <path fill="url(#rose)" opacity=".78" d="M-8 209C355 233 444 623 918 576C1270 541 1349 271 1610 221V650H-8Z"/>
+    <path fill="url(#pearl)" stroke="#fff" stroke-opacity=".68" stroke-width="2" d="M-8 149C270 279 344 609 893 569S1403 129 1610 53V650H-8Z"/>
+    <path fill="url(#glass)" stroke="#fff" stroke-opacity=".84" stroke-width="2" d="M-8 272C361 407 483 615 937 607C1296 599 1474 323 1610 244V650H-8Z"/>
+    <path fill="url(#rose)" opacity=".62" d="M-8 398C352 431 496 691 1000 634C1330 596 1476 420 1610 385V650H-8Z"/>
+  </svg>
+  <header>
+    <span class="platform"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M1 20h22"/></svg>Mac 版<span class="rule"></span><span id="version">v1.16.0</span></span>
+    <button id="guide" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><path d="M9.2 9a2.84 2.84 0 1 1 4.25 2.5c-1.1.58-1.45 1.2-1.45 2.1M12 17h.01"/></svg>安装指南</button>
+  </header>
+  <main>
+    <div class="content">
+      <img src="icon.png" alt="" height="148" width="148" fetchpriority="high">
+      <h1>小红书发布助手</h1>
+      <p class="intro">整理素材，安排每一篇笔记的发布时间。</p>
+      <form id="access" autocomplete="off">
+        <div class="entry">
+          <svg class="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v1"/></svg>
+          <input type="password" aria-label="下载口令" placeholder="输入下载口令" id="code" maxlength="80" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="feedback">
+          <button type="button" id="reveal" aria-label="显示口令" aria-pressed="false">
+            <svg viewBox="0 0 24 24"><path d="M2 12s3.4-6.5 10-6.5S22 12 22 12s-3.4 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.9"/><path class="slash" d="m3 3 18 18"/></svg>
+          </button>
+        </div>
+        <button type="submit" id="download" disabled>
+          <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+          <span id="label">下载 Mac 版</span><span class="size" id="size">4.0 MB</span>
+        </button>
+        <p id="feedback" role="status" aria-live="polite">请向分享者获取口令，仅在本机验证。</p>
+        <noscript>请在浏览器中启用 JavaScript 以验证口令。</noscript>
+      </form>
+    </div>
+    <p class="compat">macOS 13 或更高版本<span>·</span>支持 Apple 芯片和 Intel</p>
+  </main>
+  <dialog aria-labelledby="help-title" id="help">
+    <div class="guide-header"><h2 id="help-title">安装指南</h2><button aria-label="关闭" id="close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <ol>
+      <li><b>下载并解压</b><p>在 Mac 上输入分享者提供的口令，点「下载 Mac 版」，双击下载好的 ZIP 文件。</p></li>
+      <li><b>移入应用程序</b><p>把「小红书发布助手」拖进「应用程序」文件夹。如果已有旧版，先退出，再选择替换。</p></li>
+      <li><b>打开助手</b><p>首次使用请设置飞书素材表，并在创作中心登录。之后可以在助手里检查更新。</p></li>
+    </ol>
+    <aside><b>已经安装 1.15.0？</b><p>准备好口令后，直接在助手点「更新并重启」。首次升级输入一次，以后更新免输。</p></aside>
+    <p class="about">应用采用本地签名。遇到系统提示，请先确认来源可信，再查看 <a href="https://support.apple.com/zh-cn/102445" target="_blank" rel="noopener noreferrer">Apple 的说明 ↗</a>。</p>
+  </dialog>
+</body>
+</html>
