@@ -6,6 +6,22 @@
   const startMessage = feedback.textContent;
   let busy = false;
 
+  const modes = document.querySelectorAll('.themes button');
+  const systemDark = matchMedia('(prefers-color-scheme: dark)');
+  let followSystem = true;
+  function setMode(mode) {
+    const choice = mode === 'dark' || mode === 'light' ? mode : 'auto';
+    followSystem = choice === 'auto';
+    document.documentElement.dataset.theme = followSystem ? (systemDark.matches ? 'dark' : 'light') : choice;
+    modes.forEach(item => item.setAttribute('aria-pressed', String(item.dataset.mode === choice)));
+  }
+  systemDark.addEventListener('change', () => { if (followSystem) setMode('auto'); });
+  try { setMode(localStorage.getItem('download.appearance')); } catch { setMode('auto'); }
+  modes.forEach(item => item.addEventListener('click', () => {
+    setMode(item.dataset.mode);
+    try { localStorage.setItem('download.appearance',item.dataset.mode); } catch {}
+  }));
+
   $('guide').onclick = () => help.showModal();
   $('close').onclick = () => help.close();
   help.addEventListener('click', e => {
@@ -25,7 +41,7 @@
   }
   function invalid() {
     code.setAttribute('aria-invalid','true');
-    message('口令不正确，请核对分享者提供的 20 位口令。','error');
+    message('口令不正确，请检查大小写和短横线。','error');
     code.focus();
     code.select();
   }
@@ -68,9 +84,13 @@
   $('access').onsubmit = async event => {
     event.preventDefault();
     if (busy) return;
-    const text = code.value.replace(/[\s-]/g,'').toUpperCase();
-    if (!text) { message('请先输入下载口令。','error'); code.focus(); return; }
-    if (!/^[A-Z2-9]{20}$/.test(text)) { invalid(); return; }
+    const value = code.value.trim();
+    if (!value) { code.setAttribute('aria-invalid','true'); message('请输入分享者提供的下载口令。','error'); code.focus(); return; }
+    // Keep the separator for the two-group format. Legacy codes used case folding.
+    const legacy = value.replace(/[\s-]/g,'').toUpperCase();
+    const text = /^[A-Z0-9]{5}-[A-Z0-9]{5}$/.test(value) ? value :
+      (/^[A-Z2-9]{20}$/.test(legacy) ? legacy : '');
+    if (!text) { invalid(); return; }
     if (!window.isSecureContext || !window.crypto?.subtle) {
       message('请在 Mac 上用 Safari 或 Chrome 打开 HTTPS 下载页。','error');
       return;
@@ -79,7 +99,7 @@
     busy = button.disabled = visible.disabled = code.readOnly = true;
     button.setAttribute('aria-busy','true');
     $('label').textContent='正在验证口令…';
-    message('口令仅在当前浏览器使用。');
+    message('正在本机验证口令。');
     try {
       const data = await read('secure/NotePublisher-update.json',65536);
       const release = JSON.parse(new TextDecoder().decode(data));
@@ -97,7 +117,7 @@
       if (!hash.every((b,i) => b === digest[i])) throw Error();
       save(zip);
       code.value = '';
-      message('已发起下载。解压后把助手拖入「应用程序」。','done');
+      message('已开始下载。解压后将助手拖入「应用程序」。','done');
     } catch {
       message('未能获取完整安装包，请检查网络后重试。','error');
     } finally {

@@ -3,73 +3,210 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#fff8f8">
+  <meta name="color-scheme" content="light dark">
   <meta name="robots" content="noindex,nofollow,noarchive">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
-  <title>小红书发布助手 · Mac 版下载</title>
+  <title>下载小红书发布助手 · Mac 版</title>
   <link rel="icon" type="image/png" href="icon.png">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="download.js"></script>
+  <link rel="stylesheet" href="style.css?v=1.16.1">
+  <script defer src="download.js?v=1.16.1"></script>
 </head>
 <body>
-  <svg class="waves" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 640" preserveAspectRatio="none" aria-hidden="true">
-    <defs>
-      <linearGradient id="blush" x2="0.2" y2="1">
-        <stop stop-color="#ff92a4" stop-opacity=".55"/><stop offset=".54" stop-color="#ffdfe6" stop-opacity=".45"/><stop offset="1" stop-color="#ff889d"/>
-      </linearGradient>
-      <linearGradient id="rose" x1=".04" y1=".3" x2=".94" y2=".66">
-        <stop stop-color="#ff647d"/><stop offset=".22" stop-color="#ffc6c2"/><stop offset=".50" stop-color="#ffe3dd"/><stop offset=".77" stop-color="#ffbdc9"/><stop offset="1" stop-color="#ff496b"/>
-      </linearGradient>
-      <linearGradient id="glass" x1=".6" y1="0" x2=".53" y2="1">
-        <stop stop-color="#fff" stop-opacity=".82"/><stop offset=".32" stop-color="#ffced6" stop-opacity=".44"/><stop offset="1" stop-color="#ff426c" stop-opacity=".64"/>
-      </linearGradient>
-      <linearGradient id="pearl" x2="1" y2=".35">
-        <stop stop-color="#fff2d7"/><stop offset=".42" stop-color="#fff5f1" stop-opacity=".48"/><stop offset=".85" stop-color="#ffe4e8" stop-opacity=".84"/><stop offset="1" stop-color="#ffc1d3" stop-opacity=".62"/>
-      </linearGradient>
-    </defs>
-    <path fill="url(#blush)" d="M-8 40C299 103 405 581 840 548C1301 515 1378 180 1610 122V650H-8Z"/>
-    <path fill="url(#rose)" opacity=".78" d="M-8 209C355 233 444 623 918 576C1270 541 1349 271 1610 221V650H-8Z"/>
-    <path fill="url(#pearl)" stroke="#fff" stroke-opacity=".68" stroke-width="2" d="M-8 149C270 279 344 609 893 569S1403 129 1610 53V650H-8Z"/>
-    <path fill="url(#glass)" stroke="#fff" stroke-opacity=".84" stroke-width="2" d="M-8 272C361 407 483 615 937 607C1296 599 1474 323 1610 244V650H-8Z"/>
-    <path fill="url(#rose)" opacity=".62" d="M-8 398C352 431 496 691 1000 634C1330 596 1476 420 1610 385V650H-8Z"/>
-  </svg>
-  <header>
-    <span class="platform"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M1 20h22"/></svg>Mac 版<span class="rule"></span><span id="version">v1.16.0</span></span>
-    <button id="guide" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><path d="M9.2 9a2.84 2.84 0 1 1 4.25 2.5c-1.1.58-1.45 1.2-1.45 2.1M12 17h.01"/></svg>安装指南</button>
-  </header>
-  <main>
-    <div class="content">
-      <img src="icon.png" alt="" height="148" width="148" fetchpriority="high">
-      <h1>小红书发布助手</h1>
-      <p class="intro">整理素材，安排每一篇笔记的发布时间。</p>
-      <form id="access" autocomplete="off">
-        <div class="entry">
-          <svg class="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v1"/></svg>
-          <input type="password" aria-label="下载口令" placeholder="输入下载口令" id="code" maxlength="80" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="feedback">
-          <button type="button" id="reveal" aria-label="显示口令" aria-pressed="false">
-            <svg viewBox="0 0 24 24"><path d="M2 12s3.4-6.5 10-6.5S22 12 22 12s-3.4 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.9"/><path class="slash" d="m3 3 18 18"/></svg>
-          </button>
-        </div>
-        <button type="submit" id="download" disabled>
-          <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
-          <span id="label">下载 Mac 版</span><span class="size" id="size">4.0 MB</span>
-        </button>
-        <p id="feedback" role="status" aria-live="polite">请向分享者获取口令，仅在本机验证。</p>
-        <noscript>请在浏览器中启用 JavaScript 以验证口令。</noscript>
-      </form>
+  <header class="frame">
+    <div class="release">
+      <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17V6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5V17M1 19h22"/></svg>
+      <strong>Mac 版</strong>
+      <span id="version">v1.16.1</span>
     </div>
-    <p class="compat">macOS 13 或更高版本<span>·</span>支持 Apple 芯片和 Intel</p>
+    <button id="guide" type="button" aria-haspopup="dialog" aria-controls="help">安装指南
+      <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+    </button>
+  </header>
+  <main class="frame">
+    <div class="intro">
+      <img class="app-icon" src="icon.png" alt="" width="106" height="106" fetchpriority="high">
+      <h1>小红书发布助手</h1>
+      <p>整理素材，安排时间，让笔记自动发布。</p>
+    </div>
+    <figure aria-label="Mac 上的助手发布概览示意图，展示笔记预览和今日排期">
+      <svg class="product" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 748" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="rim">
+      <stop stop-color="#555a61"/><stop offset=".004" stop-color="#d0d4d9"/><stop offset=".02" stop-color="#f4f4f5"/><stop offset=".08" stop-color="#999ba0"/><stop offset=".42" stop-color="#e9ebef"/><stop offset=".94" stop-color="#b0b3b7"/><stop offset=".99" stop-color="#f6f6f8"/><stop offset="1" stop-color="#565861"/>
+    </linearGradient>
+    <linearGradient id="aluminum">
+      <stop stop-color="#797b7e"/><stop offset=".002" stop-color="#d8d9db"/><stop offset=".006" stop-color="#fcfcfc"/><stop offset=".014" stop-color="#a3a5aa"/><stop offset=".027" stop-color="#e2e3e7"/><stop offset=".074" stop-color="#c7c8cb"/><stop offset=".35" stop-color="#e9eaec"/><stop offset=".61" stop-color="#c6c7c9"/><stop offset=".86" stop-color="#adaeb1"/><stop offset=".963" stop-color="#d1d2d5"/><stop offset=".983" stop-color="#929498"/><stop offset=".99" stop-color="#d5d7da"/><stop offset=".997" stop-color="#fff"/><stop offset="1" stop-color="#58595d"/>
+    </linearGradient>
+    <linearGradient id="edge" x2="0" y2="1">
+      <stop stop-color="#fff" stop-opacity=".8"/><stop offset=".09" stop-color="#fff" stop-opacity="0"/><stop offset=".51" stop-color="#64656c" stop-opacity="0"/><stop offset=".78" stop-color="#2e3035" stop-opacity=".42"/><stop offset=".92" stop-color="#23262c" stop-opacity=".78"/><stop offset="1" stop-color="#292a30"/>
+    </linearGradient>
+    <linearGradient id="latch">
+      <stop stop-color="#707276"/><stop offset=".05" stop-color="#a1a3aa"/><stop offset=".16" stop-color="#c6c7c9"/><stop offset=".25" stop-color="#cfd0d3"/><stop offset=".84" stop-color="#b3b4b7"/><stop offset=".94" stop-color="#9c9da2"/><stop offset="1" stop-color="#585a60"/>
+    </linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#132940" stop-opacity=".5"/><stop offset=".74" stop-color="#263749" stop-opacity=".26"/><stop offset="1" stop-color="#203343" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blue" cx=".7" cy=".06" r="1.12">
+      <stop stop-color="#c5f1ff"/><stop offset=".23" stop-color="#72d4ff"/><stop offset=".47" stop-color="#299aff"/><stop offset=".73" stop-color="#013dd9"/><stop offset="1" stop-color="#0c0d61"/>
+    </radialGradient>
+    <linearGradient id="swell" x1="0" y1=".75" x2=".68" y2=".27">
+      <stop stop-color="#090856"/><stop offset=".28" stop-color="#2329c2"/><stop offset=".51" stop-color="#488aff"/><stop offset=".72" stop-color="#9ce2ff"/><stop offset="1" stop-color="#c7f3ff"/>
+    </linearGradient>
+    <linearGradient id="curl" x1=".7" y1=".58" x2=".97" y2=".4">
+      <stop stop-color="#1ab1ff"/><stop offset=".56" stop-color="#0745dc"/><stop offset=".82" stop-color="#150bb6"/><stop offset="1" stop-color="#2f50e8"/>
+    </linearGradient>
+    <linearGradient id="ice" x1=".5" y1=".12" x2=".7" y2=".95">
+      <stop stop-color="#918cff"/><stop offset=".26" stop-color="#85c7ff"/><stop offset=".46" stop-color="#e2feff"/><stop offset=".62" stop-color="#44d6fc"/><stop offset=".78" stop-color="#0982ed"/><stop offset="1" stop-color="#040a73"/>
+    </linearGradient>
+    <linearGradient id="lake" x1=".44" y1=".22" x2=".74" y2=".94">
+      <stop stop-color="#86edff"/><stop offset=".46" stop-color="#2497ff"/><stop offset=".76" stop-color="#2835c5"/><stop offset="1" stop-color="#111565"/>
+    </linearGradient>
+    <clipPath id="screen"><path d="M114 654V50Q114 31 133 31H1067Q1086 31 1086 50V654Z"/></clipPath>
+    <filter id="lift" x="-25%" y="-35%" width="150%" height="190%" color-interpolation-filters="sRGB">
+      <feDropShadow dy="16" stdDeviation="22" flood-color="#06155d" flood-opacity=".34"/>
+      <feDropShadow dy="1" stdDeviation="2" flood-opacity=".24"/>
+    </filter>
+    <linearGradient id="panel" x1=".18" y1="0" x2=".91" y2="1">
+      <stop stop-color="#e6f2ff"/><stop offset=".42" stop-color="#e0ebff"/><stop offset="1" stop-color="#d7e2fc"/>
+    </linearGradient>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#3389d6"/><stop offset=".43" stop-color="#bce9ff"/><stop offset=".5" stop-color="#fff5dd"/><stop offset=".51" stop-color="#3f97b9"/><stop offset=".83" stop-color="#34b5be"/><stop offset="1" stop-color="#98ede0"/>
+    </linearGradient>
+    <clipPath id="post"><rect width="156" height="164" rx="12"/></clipPath>
+    <g id="folder" fill="none" stroke="#4876aa" stroke-width="2.2" stroke-linejoin="round"><path d="M1 4q0-2 2-2h6l3 3h9q2 0 2 2v12q0 2-2 2H3q-2 0-2-2ZM2 8h20"/></g>
+    <g id="sun" stroke="#ed9121" stroke-width="2.6" fill="none" stroke-linecap="round"><circle r="7" fill="#ffad28" stroke="none"/><path d="M0-11v-3M0 11v3m-11-14h-3m25 0h3M-8-8l-2-2M8 8l2 2M-8 8l-2 2M8-8l2-2"/></g>
+    <path id="base" d="M15 677Q15 674 19 674H1181Q1185 674 1185 677V687C1185 699 1171 704 1142 704H58C29 704 15 699 15 687Z"/>
+  </defs>
+
+  <!-- Aluminum display and a layered, original blue desktop wallpaper. -->
+  <ellipse cx="600" cy="708" rx="600" ry="37" fill="url(#shadow)" opacity=".4"/>
+  <ellipse cx="600" cy="706" rx="580" ry="10" fill="url(#shadow)"/>
+  <rect x="98" y="14" width="1004" height="667" rx="35" fill="url(#rim)" stroke="#898b91" stroke-width="1.4"/>
+  <rect x="101" y="17" width="998" height="661" rx="32" fill="#090a0c" stroke="#313339" stroke-width="2"/>
+  <g clip-path="url(#screen)">
+    <path fill="url(#blue)" d="M110 29H1090V656H110Z"/>
+    <path fill="url(#swell)" d="M110 131C384 73 631 146 795-13H252L110 15Z"/>
+    <path fill="url(#ice)" d="M111 365C268 244 592 127 780-30H555C420 93 302 58 111 214Z"/>
+    <path fill="url(#swell)" d="M110 477C235 289 542 144 788-8C513 194 342 206 110 356Z"/>
+    <path fill="url(#curl)" d="M-6 741C316 52 864 332 1108-58L1123 705Z"/>
+    <path fill="url(#ice)" d="M15 702C457 192 907 635 1130-48C1001 635 612 395 73 716Z"/>
+    <path fill="url(#lake)" d="M207 728C539 440 801 643 1110 216L1200 700Z"/>
+    <path fill="url(#ice)" d="M440 706C805 527 863 744 1140 347V605L839 743Z"/>
+    <path fill="url(#swell)" d="M916 687C1025 608 1076 577 1115 474V687Z"/>
+    <path fill="#090a0c" d="M524 28H676V31Q669 31 669 38V49Q669 57 660 57H540Q531 57 531 49V38Q531 31 524 31Z"/>
+    <circle cx="600" cy="40" r="3" fill="#181a27"/>
+    <circle cx="600" cy="40" r="1.4" fill="#283049"/>
+    <!-- Fictional notes only. No screenshots or data from a user's library. -->
+    <g transform="translate(199 88)" fill="#19202d">
+      <rect width="802" height="516" rx="26" fill="#f4f6fa" filter="url(#lift)" stroke="#fff" stroke-width="2"/>
+      <rect x="9" y="9" width="195" height="498" rx="19" fill="url(#panel)" stroke="#fff" stroke-width="1.6"/>
+      <g transform="translate(31 33)">
+        <circle r="6.8" fill="#ff6059"/><circle cx="22" r="6.8" fill="#ffbd44"/><circle cx="44" r="6.8" fill="#28c840"/>
+        <g fill="none" stroke="#56677e" stroke-width="2"><rect x="132" y="-7" width="20" height="15" rx="3"/><path d="M139-6V8"/></g>
+      </g>
+      <image href="icon.png" x="22" y="62" width="40" height="40"/>
+      <text x="68" y="89" font-size="17.5" font-weight="660">小红书发布助手</text>
+      <rect x="20" y="120" width="173" height="40" rx="10" fill="#0877ec"/>
+      <g fill="#fff"><rect x="34" y="131" width="8" height="8" rx="1.7"/><rect x="45" y="131" width="8" height="8" rx="1.7"/><rect x="34" y="142" width="8" height="8" rx="1.7"/><rect x="45" y="142" width="8" height="8" rx="1.7"/></g>
+      <g stroke="#136ac3" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="33" y="176" width="21" height="17" rx="3"/><path d="m34 191 6-6 4 3 3-2 6 5"/><circle cx="48" cy="181" r="1"/>
+        <path d="M34 229a10 10 0 1 1 3 8M30 225l3 5 5-3M44 224v6l4 2"/>
+        <rect x="33" y="452" width="21" height="16" rx="3"/><path d="M39 452v16m9-13v11m-15-7h21"/>
+      </g>
+      <g font-size="19" font-weight="500">
+        <text x="65" y="147" fill="#fff">发布概览</text>
+        <text x="65" y="192">素材库</text><text x="172" y="191" text-anchor="end" font-size="16" fill="#63738b">12</text>
+        <text x="65" y="236">发布记录</text>
+        <text x="33" y="289" fill="#697b96" font-size="15">本地素材</text>
+        <use href="#folder" x="32" y="311"/><text x="65" y="329">旅行</text>
+        <use href="#folder" x="32" y="355"/><text x="65" y="373">日常</text>
+        <text x="65" y="467">飞书素材表</text>
+      </g>
+      <path d="M25 425H187" stroke="#c0cfe6"/>
+      <text x="231" y="53" font-size="29" font-weight="700">发布概览</text>
+      <g transform="translate(751 43)" stroke="#637185" fill="none" stroke-width="2">
+        <circle r="10"/><circle r="4"/><path stroke-width="4" d="M0-13v4M0 9v4M-13 0h4M9 0h4M-9-9l3 3M6 6l3 3M-9 9l3-3M6-6l3-3"/>
+      </g>
+      <text x="231" y="102" font-size="21" font-weight="620">下一篇</text>
+      <text x="309" y="102" font-size="16" fill="#79818d">待发 12 篇</text>
+      <rect x="229" y="118" width="544" height="202" rx="19" fill="white" stroke="#e8ebef"/>
+      <g transform="translate(247 137)" clip-path="url(#post)">
+        <rect width="156" height="164" fill="url(#sky)"/>
+        <path fill="#fff" opacity=".82" d="M0 46Q6 32 23 39Q22 32 28 32Q37 20 48 38Q57 38 62 45Q71 43 76 49H0M102 33Q120 29 121 26Q139 15 149 29H160V36Z"/>
+        <path fill="#658ca7" d="M0 62L11 67 20 64 32 71 40 69 69 82H0M160 50L135 66 128 64 108 81H160Z"/>
+        <path fill="#204d69" d="M0 66L19 73 33 80 42 86H0M156 68L134 76 124 86H156Z"/>
+        <path fill="none" stroke-linecap="round" stroke="#fff" stroke-opacity=".63" stroke-width="1.7" d="M15 99h12m18-5h8m71-3h15M-8 121h34m6-4h25m49 13h15m4 6h43M30 147h36m35-2h35M39 160h29M67 130h9m-53-21h14m16-5h7m56 1h31"/>
+        <path fill="#09608b" d="M59 110H119L111 116H69Z"/>
+        <path d="M92 46v64" stroke="#4e5156" stroke-width="1.6"/>
+        <path fill="#fff" d="M89 52Q72 78 65 107L89 104ZM95 64L113 104 95 104Z"/>
+        <path fill="#f7f4e5" d="M89 52L81 105 65 107Q75 77 89 52"/>
+        <path fill="#fff" opacity=".4" d="M75 121H107L94 126H80L100 130 87 137 94 141 84 148 77 136 89 129Z"/>
+        <path fill="#ead5ad" d="M-5 125Q15 145 78 156T160 151V167H-5Z"/>
+        <path fill="none" stroke="#fff" stroke-width="4" d="M-8 124Q26 151 75 153T160 148"/>
+      </g>
+      <text x="426" y="157" font-size="16" fill="#737e8f">图文笔记</text>
+      <text x="426" y="197" font-size="25" font-weight="670">周末，去海边吹吹风</text>
+      <text x="426" y="230" font-size="17" fill="#6c7583">阳光、帆船，还有一整片蓝。</text>
+      <text x="426" y="257" font-size="16" fill="#0071e3">#海边日记   #周末去哪儿</text>
+      <text x="426" y="297" font-size="16" fill="#75808d">按排期发布</text>
+      <rect x="633" y="269" width="119" height="36" rx="18" fill="#e51c43"/>
+      <text x="692" y="293" font-size="17" font-weight="600" text-anchor="middle" fill="#fff">立即发布</text>
+      <text x="231" y="372" font-size="22" font-weight="630">今日排期</text>
+      <text x="619" y="370" font-size="16" fill="#5b6576">自动发布</text>
+      <rect x="700" y="350" width="48" height="26" rx="13" fill="#34c759"/><circle cx="735" cy="363" r="10" fill="white"/>
+      <g fill="white" stroke="#e8ebef"><rect x="229" y="393" width="264" height="92" rx="17"/><rect x="509" y="393" width="264" height="92" rx="17"/></g>
+      <circle cx="273" cy="439" r="24" fill="#fff3df"/><use href="#sun" x="273" y="439"/>
+      <circle cx="553" cy="439" r="24" fill="#edefff"/><path fill="#6668e3" d="M551 425a14 14 0 1 0 15 17Q548 445 551 425"/>
+      <g font-size="34" font-weight="620"><text x="316" y="451">12:00</text><text x="596" y="451">18:00</text></g>
+    </g>
+  </g>
+  <rect x="106" y="658" width="988" height="16" rx="3" fill="#17181a"/>
+  <path d="M101 671H1099" stroke="#33343a" stroke-width="1.5"/>
+  <path fill="#303134" d="M91 702h89l-4 6H95ZM1020 702h89l-4 6h-81Z"/>
+  <use href="#base" fill="url(#aluminum)"/>
+  <use href="#base" fill="url(#edge)"/>
+  <path d="M483 674H717C717 686 711 688 694 688H506C489 688 483 686 483 674Z" fill="url(#latch)" stroke="#92959b" stroke-width=".85"/>
+  <path d="M486 682Q489 689 506 689H694Q711 689 714 682" fill="none" stroke="#fff" stroke-opacity=".7"/>
+</svg>
+
+    </figure>
+    <form id="access" autocomplete="off">
+      <div class="entry">
+        <svg class="glyph lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v1.2"/></svg>
+        <input type="password" aria-label="下载口令" placeholder="输入下载口令" id="code" maxlength="80" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="feedback">
+        <button type="button" id="reveal" aria-label="显示口令" aria-pressed="false">
+          <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.4-6.5 10-6.5S22 12 22 12s-3.4 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.9"/><path class="slash" d="m3 3 18 18"/></svg>
+        </button>
+      </div>
+      <button type="submit" id="download" disabled>
+        <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8v12.4m-5-5 5 5 5-5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+        <span id="label">下载 Mac 版</span><span id="size">4.0 MB</span>
+      </button>
+      <p id="feedback" role="status" aria-live="polite">请向分享者获取口令，口令仅在本机验证。</p>
+      <noscript>请在浏览器中启用 JavaScript 以验证口令。</noscript>
+    </form>
   </main>
+  <footer class="frame">
+    <p>需要 macOS 13 或更高版本<span>支持 Apple 芯片和 Intel 处理器</span></p>
+    <div class="themes" role="group" aria-label="网页外观">
+      <button type="button" data-mode="light" aria-label="浅色" title="浅色" aria-pressed="false"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.4"/><path d="M12 1.5v2.2M12 20.3v2.2M1.5 12h2.2M20.3 12h2.2M4.57 4.57 6.13 6.13m11.74 11.74 1.56 1.56M4.57 19.43l1.56-1.56M17.87 6.13l1.56-1.56"/></svg></button>
+      <button type="button" data-mode="dark" aria-label="深色" title="深色" aria-pressed="false"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 14.9A9.1 9.1 0 0 1 9.1 3.3a9 9 0 1 0 11.6 11.6Z"/></svg></button>
+      <button type="button" data-mode="auto" aria-label="跟随系统" title="跟随系统" aria-pressed="true">自动</button>
+    </div>
+  </footer>
   <dialog aria-labelledby="help-title" id="help">
-    <div class="guide-header"><h2 id="help-title">安装指南</h2><button aria-label="关闭" id="close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <div class="guide-header">
+      <h2 id="help-title">安装指南</h2>
+      <button aria-label="关闭" id="close" autofocus><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </div>
     <ol>
-      <li><b>下载并解压</b><p>在 Mac 上输入分享者提供的口令，点「下载 Mac 版」，双击下载好的 ZIP 文件。</p></li>
-      <li><b>移入应用程序</b><p>把「小红书发布助手」拖进「应用程序」文件夹。如果已有旧版，先退出，再选择替换。</p></li>
-      <li><b>打开助手</b><p>首次使用请设置飞书素材表，并在创作中心登录。之后可以在助手里检查更新。</p></li>
+      <li><strong>下载并解压</strong><p>在 Mac 上输入完整口令，保留大写和短横线。点击「下载 Mac 版」，双击下载好的 ZIP 文件。</p></li>
+      <li><strong>移入「应用程序」</strong><p>把「小红书发布助手」拖进「应用程序」文件夹。已有旧版时，先退出助手，再选择替换。</p></li>
+      <li><strong>打开助手</strong><p>首次使用时，设置飞书素材表并登录小红书创作中心。后续更新无需再次输入口令。</p></li>
     </ol>
-    <aside><b>已经安装 1.15.0？</b><p>准备好口令后，直接在助手点「更新并重启」。首次升级输入一次，以后更新免输。</p></aside>
-    <p class="about">应用采用本地签名。遇到系统提示，请先确认来源可信，再查看 <a href="https://support.apple.com/zh-cn/102445" target="_blank" rel="noopener noreferrer">Apple 的说明 ↗</a>。</p>
+    <aside><strong>已有旧版？</strong><p>1.15.0 可在应用内点「更新并重启」，首次升级输入一次口令。如果仍提示输入 20 位口令，请按上面的步骤覆盖安装。</p></aside>
+    <p class="about">应用采用本地签名。若 macOS 显示安全提示，请先确认来源可信，再查看 <a href="https://support.apple.com/zh-cn/102445" target="_blank" rel="noopener noreferrer">Apple 的说明 ↗</a>。</p>
   </dialog>
 </body>
 </html>
